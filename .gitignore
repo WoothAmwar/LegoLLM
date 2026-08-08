@@ -1,2 +1,9 @@
 .claude
 .git
+
+__pycache__
+
+.venv-hunyuan3d
+.venv-kontext
+
+model

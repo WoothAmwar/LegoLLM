@@ -1,0 +1,98 @@
+[
+  {
+    "name": "blanket_0",
+    "concept": "blanket",
+    "instance_index": 0,
+    "bbox": [
+      362,
+      266,
+      559,
+      493
+    ],
+    "file": "objects/blanket_0.png"
+  },
+  {
+    "name": "lamp_0",
+    "concept": "lamp",
+    "instance_index": 0,
+    "bbox": [
+      633,
+      215,
+      768,
+      379
+    ],
+    "file": "objects/lamp_0.png"
+  },
+  {
+    "name": "lamp_1",
+    "concept": "lamp",
+    "instance_index": 1,
+    "bbox": [
+      339,
+      0,
+      439,
+      103
+    ],
+    "file": "objects/lamp_1.png"
+  },
+  {
+    "name": "carpet_0",
+    "concept": "carpet",
+    "instance_index": 0,
+    "bbox": [
+      20,
+      408,
+      721,
+      544
+    ],
+    "file": "objects/carpet_0.png"
+  },
+  {
+    "name": "couch_0",
+    "concept": "couch",
+    "instance_index": 0,
+    "bbox": [
+      139,
+      245,
+      658,
+      509
+    ],
+    "file": "objects/couch_0.png"
+  },
+  {
+    "name": "dog_0",
+    "concept": "dog",
+    "instance_index": 0,
+    "bbox": [
+      397,
+      278,
+      539,
+      398
+    ],
+    "file": "objects/dog_0.png"
+  },
+  {
+    "name": "hassock_0",
+    "concept": "hassock",
+    "instance_index": 0,
+    "bbox": [
+      515,
+      461,
+      768,
+      544
+    ],
+    "file": "objects/hassock_0.png"
+  },
+  {
+    "name": "living room_0",
+    "concept": "living room",
+    "instance_index": 0,
+    "bbox": [
+      0,
+      0,
+      768,
+      544
+    ],
+    "file": "objects/living room_0.png"
+  }
+]
