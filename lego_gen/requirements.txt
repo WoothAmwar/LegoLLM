@@ -1,0 +1,26 @@
+# torch, torchvision, and the local `sam3` package are assumed already installed
+# in the active environment (conda env `sam3`) - do NOT pip install/upgrade them
+# here, since torch is CUDA-build-specific and sam3 is installed editable from
+# /home/anwar/legoLLM/sam3.
+
+# Pinned for compatibility with the vendored Regional-Prompting-FLUX code in
+# lego_gen/third_party/regional_flux (which imports diffusers internals whose
+# module paths/signatures shifted across versions - verified against diffusers
+# tag v0.31.0 source).
+diffusers==0.31.0
+transformers==4.46.3
+peft>=0.13.0,<0.14
+accelerate>=0.31.0
+bitsandbytes>=0.44.0
+
+safetensors>=0.4.3
+sentencepiece>=0.1.99   # T5 tokenizer
+protobuf>=3.20.3,<4
+
+opencv-python-headless>=4.9
+pillow>=10.0
+numpy>=1.26,<2
+
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9

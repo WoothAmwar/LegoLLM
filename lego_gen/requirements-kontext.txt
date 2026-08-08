@@ -1,0 +1,32 @@
+# Pins for the flux1-kontext-dev code path (kontext_edit.py, kontext_pipeline.py,
+# kontext_regional_generate.py, third_party/regional_flux/pipeline_flux_kontext_regional.py).
+#
+# These deliberately do NOT go in requirements.txt / the `sam3` conda env: that env
+# pins diffusers==0.31.0 for the vendored flux1-dev regional-attention code (see its
+# own comment in requirements.txt), but FluxKontextPipeline doesn't exist before
+# diffusers==0.35. Installing this file into `sam3` would break the flux1-dev+LoRA
+# pipeline.
+#
+# Instead, install into an isolated venv built *on top of* the sam3 conda env's
+# python, so torch/torchvision/sam3/RAM++ (large, CUDA-build-specific, or already
+# installed editable) are inherited rather than reinstalled, while diffusers/
+# transformers/peft/accelerate/bitsandbytes are shadowed with newer versions local
+# to the venv only:
+#
+#   /home/anwar/miniconda3/envs/sam3/bin/python -m venv --system-site-packages \
+#       /home/anwar/legoLLM/lego_gen/.venv-kontext
+#   source /home/anwar/legoLLM/lego_gen/.venv-kontext/bin/activate
+#   pip install -r requirements-kontext.txt
+#
+# Verified (2026-08-01): `from diffusers import FluxKontextPipeline` imports cleanly
+# at these versions in this venv, alongside the inherited sam3/auto_tag imports.
+diffusers==0.35.2
+transformers==4.46.3
+peft==0.20.0
+accelerate==1.14.0
+bitsandbytes==0.50.0
+
+# Same as requirements.txt - safetensors/sentencepiece/protobuf are needed by the
+# text encoders; pillow/numpy/opencv by mask/image processing; fastapi/uvicorn if
+# running the service. Not repeated here since they're inherited unchanged from the
+# sam3 env via --system-site-packages.
