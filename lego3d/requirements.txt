@@ -1,0 +1,13 @@
+# lego3d's own code (env.py, shape_gen.py, paint_gen.py, run_batch.py) adds no
+# dependencies beyond what the vendored Hunyuan3D-2.1 checkout already needs -
+# torch/pillow/numpy for the glue code, everything else (trimesh, pymeshlab,
+# diffusers, rembg, realesrgan, ...) comes from hy3dshape/hy3dpaint themselves.
+#
+# Do NOT hand-pin those here - install them from the vendored checkout instead, so
+# this project always tracks whatever versions that specific commit was built
+# against (see setup.sh, which runs `pip install -r
+# $HUNYUAN3D_ROOT/requirements.txt`). Hand-duplicating those pins into a second file
+# is how they silently drift apart.
+#
+# See README.md for the full setup sequence (venv, torch, custom_rasterizer build,
+# DifferentiableRenderer compile, RealESRGAN weights).
